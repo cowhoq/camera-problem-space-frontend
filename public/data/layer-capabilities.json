@@ -1,0 +1,470 @@
+[
+  {
+    "id": "摄像机:应用层",
+    "device": "摄像机",
+    "layer": "应用层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面+业务管理面生效",
+    "participatingPlanes": [
+      "用户面",
+      "业务管理面"
+    ],
+    "responsibility": "采集和编码视频，完成注册、心跳、鉴权及设备参数管理",
+    "mainSoftwareOrConfig": "GB28181/ONVIF、平台地址、码流、图像和账号配置",
+    "mainHardwareOrCarrier": "摄像机业务进程；SoC、CMOS、镜头等为业务硬件载体",
+    "fieldCheckItems": "核对协议类型、平台地址、编码参数、注册和心跳日志"
+  },
+  {
+    "id": "光猫:应用层",
+    "device": "光猫",
+    "layer": "应用层",
+    "structureRetained": true,
+    "implementationStatus": "通常存在，需确认",
+    "activeInCurrentLink": "仅业务管理/控制面生效",
+    "participatingPlanes": [
+      "业务管理面",
+      "控制面"
+    ],
+    "responsibility": "执行光猫认证、业务模板和端口绑定配置；不处理视频内容",
+    "mainSoftwareOrConfig": "OMCI/远程配置中的业务模板、认证和绑定；Web/SSH/SNMP仅运维，不纳入",
+    "mainHardwareOrCarrier": "光猫管理进程和主控芯片",
+    "fieldCheckItems": "确认型号支持的网管协议、管理入口和日志"
+  },
+  {
+    "id": "OLT:应用层",
+    "device": "OLT",
+    "layer": "应用层",
+    "structureRetained": true,
+    "implementationStatus": "通常存在，需确认",
+    "activeInCurrentLink": "仅业务管理/控制面生效",
+    "participatingPlanes": [
+      "业务管理面",
+      "控制面"
+    ],
+    "responsibility": "控制ONU认证、准入和业务模板下发；不处理视频内容",
+    "mainSoftwareOrConfig": "ONU认证策略、OMCI和业务模板；Web/SSH/SNMP仅运维，不纳入",
+    "mainHardwareOrCarrier": "主控板和管理进程",
+    "fieldCheckItems": "确认网管平台、管理协议、认证日志和模板下发方式"
+  },
+  {
+    "id": "交换机:应用层",
+    "device": "交换机",
+    "layer": "应用层",
+    "structureRetained": false,
+    "implementationStatus": "不适用（仅运维管理，已移除）",
+    "activeInCurrentLink": "不参与本研究业务链路",
+    "participatingPlanes": [
+      "运维管理面（排除）"
+    ],
+    "responsibility": "Web、SSH、SNMP等只帮助运维人员管理设备，不纳入本问题空间",
+    "mainSoftwareOrConfig": "Web、SSH、SNMP等（仅运维，不纳入）",
+    "mainHardwareOrCarrier": "交换机管理进程和CPU",
+    "fieldCheckItems": "无；若后续出现直接维护业务路径的应用协议，再补充"
+  },
+  {
+    "id": "路由器:应用层",
+    "device": "路由器",
+    "layer": "应用层",
+    "structureRetained": false,
+    "implementationStatus": "当前拓扑不适用",
+    "activeInCurrentLink": "NanoPi未部署动态路由进程或路由邻居",
+    "participatingPlanes": [
+      "扩展部署条件项（不进入主表）"
+    ],
+    "responsibility": "仅当未来部署OSPF、BGP、RIP或FRR/BIRD等动态路由时才成立",
+    "mainSoftwareOrConfig": "当前无",
+    "mainHardwareOrCarrier": "路由器控制平面进程和CPU",
+    "fieldCheckItems": "已核验：当前无动态路由进程和路由邻居"
+  },
+  {
+    "id": "平台:应用层",
+    "device": "平台",
+    "layer": "应用层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面+业务管理面生效",
+    "participatingPlanes": [
+      "用户面",
+      "业务管理面"
+    ],
+    "responsibility": "终结摄像机注册和媒体接入，接收、处理并保存平台侧业务数据",
+    "mainSoftwareOrConfig": "接入协议、设备编码、鉴权、媒体接收、录像和依赖服务配置",
+    "mainHardwareOrCarrier": "平台服务进程；服务器CPU/GPU/存储为业务载体",
+    "fieldCheckItems": "核对服务进程、接入日志、设备状态、媒体日志和依赖服务"
+  },
+  {
+    "id": "摄像机:传输层",
+    "device": "摄像机",
+    "layer": "传输层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面+业务管理面生效",
+    "participatingPlanes": [
+      "用户面",
+      "业务管理面"
+    ],
+    "responsibility": "通过TCP/UDP端口建立管理和媒体会话并收发数据",
+    "mainSoftwareOrConfig": "监听端口、Socket、超时、Keepalive、发送缓存和队列",
+    "mainHardwareOrCarrier": "操作系统协议栈和内存缓冲区",
+    "fieldCheckItems": "核对端口监听、连接表、UDP/RTP收发计数和重传"
+  },
+  {
+    "id": "光猫:传输层",
+    "device": "光猫",
+    "layer": "传输层",
+    "structureRetained": true,
+    "implementationStatus": "通常存在，需确认",
+    "activeInCurrentLink": "仅业务管理/控制面生效",
+    "participatingPlanes": [
+      "业务管理面",
+      "控制面"
+    ],
+    "responsibility": "为光猫业务配置控制信息提供可靠交互；摄像机媒体流通常不在光猫终结",
+    "mainSoftwareOrConfig": "业务控制消息的重传、超时和配置下发通道；纯运维端口不纳入",
+    "mainHardwareOrCarrier": "嵌入式协议栈",
+    "fieldCheckItems": "确认是否有管理IP、TCP/UDP监听端口和连接日志"
+  },
+  {
+    "id": "OLT:传输层",
+    "device": "OLT",
+    "layer": "传输层",
+    "structureRetained": true,
+    "implementationStatus": "通常存在，需确认",
+    "activeInCurrentLink": "仅业务管理/控制面生效",
+    "participatingPlanes": [
+      "业务管理面",
+      "控制面"
+    ],
+    "responsibility": "维持ONU注册、业务配置下发所需的控制会话；纯运维访问不纳入",
+    "mainSoftwareOrConfig": "ONU业务控制会话、超时和资源上限；Web/SSH/SNMP仅运维，不纳入",
+    "mainHardwareOrCarrier": "设备协议栈",
+    "fieldCheckItems": "确认管理IP、监听端口和控制连接状态"
+  },
+  {
+    "id": "交换机:传输层",
+    "device": "交换机",
+    "layer": "传输层",
+    "structureRetained": false,
+    "implementationStatus": "当前拓扑不适用",
+    "activeInCurrentLink": "无动态控制协议参与摄像机路径的证据",
+    "participatingPlanes": [
+      "扩展部署条件项（不进入主表）"
+    ],
+    "responsibility": "STP/LACP属于数据链路层；不在传输层构建交换机控制会话条目",
+    "mainSoftwareOrConfig": "当前无已证实的传输层业务控制协议",
+    "mainHardwareOrCarrier": "设备协议栈",
+    "fieldCheckItems": "若后续获得运行配置，STP/LACP相关问题应归数据链路层"
+  },
+  {
+    "id": "路由器:传输层",
+    "device": "路由器",
+    "layer": "传输层",
+    "structureRetained": false,
+    "implementationStatus": "当前拓扑不适用",
+    "activeInCurrentLink": "NanoPi未部署动态路由进程或路由邻居",
+    "participatingPlanes": [
+      "扩展部署条件项（不进入主表）"
+    ],
+    "responsibility": "仅当未来部署OSPF、BGP、RIP或FRR/BIRD等动态路由时才成立",
+    "mainSoftwareOrConfig": "当前无",
+    "mainHardwareOrCarrier": "设备协议栈",
+    "fieldCheckItems": "已核验：当前无动态路由进程和路由邻居"
+  },
+  {
+    "id": "平台:传输层",
+    "device": "平台",
+    "layer": "传输层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面+业务管理面生效",
+    "participatingPlanes": [
+      "用户面",
+      "业务管理面"
+    ],
+    "responsibility": "监听TCP/UDP端口并建立管理和媒体接收会话",
+    "mainSoftwareOrConfig": "监听端口、连接数、Socket、超时和接收缓存",
+    "mainHardwareOrCarrier": "服务器操作系统协议栈和内存缓冲区",
+    "fieldCheckItems": "核对监听端口、连接表、UDP/RTP接收计数和Socket错误"
+  },
+  {
+    "id": "摄像机:网络层",
+    "device": "摄像机",
+    "layer": "网络层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面+业务管理面生效",
+    "participatingPlanes": [
+      "用户面",
+      "业务管理面"
+    ],
+    "responsibility": "提供摄像机到平台的IP寻址和下一跳选择",
+    "mainSoftwareOrConfig": "IP地址、掩码、默认网关、平台地址和静态路由",
+    "mainHardwareOrCarrier": "操作系统IP协议栈",
+    "fieldCheckItems": "核对IP、网关、路由表、ARP和到平台的可达性"
+  },
+  {
+    "id": "光猫:网络层",
+    "device": "光猫",
+    "layer": "网络层",
+    "structureRetained": true,
+    "implementationStatus": "按部署确认",
+    "activeInCurrentLink": "仅路由模式或承担DHCP/网关时生效；纯桥接时本层不适用",
+    "participatingPlanes": [
+      "用户面（条件适用）"
+    ],
+    "responsibility": "路由模式下承担摄像机网关、DHCP或NAT；纯桥接时不处理业务三层路由",
+    "mainSoftwareOrConfig": "工作模式、LAN网段、DHCP、NAT和默认路由；纯管理IP不纳入",
+    "mainHardwareOrCarrier": "IP协议栈和主控芯片",
+    "fieldCheckItems": "确认光猫是桥接还是路由模式以及是否承担摄像机网关"
+  },
+  {
+    "id": "OLT:网络层",
+    "device": "OLT",
+    "layer": "网络层",
+    "structureRetained": true,
+    "implementationStatus": "按部署确认",
+    "activeInCurrentLink": "三层上联时生效；纯二层部署时本层不适用",
+    "participatingPlanes": [
+      "用户面（条件适用）"
+    ],
+    "responsibility": "三层上联时承担业务接口、网关或路由；纯二层部署时本层不纳入",
+    "mainSoftwareOrConfig": "业务三层接口、默认路由和动态/静态路由；纯管理IP不纳入",
+    "mainHardwareOrCarrier": "三层转发能力和主控板",
+    "fieldCheckItems": "确认OLT是否配置三层接口及是否作为业务网关"
+  },
+  {
+    "id": "交换机:网络层",
+    "device": "交换机",
+    "layer": "网络层",
+    "structureRetained": true,
+    "implementationStatus": "按部署确认",
+    "activeInCurrentLink": "三层交换时生效；纯二层交换时本层不适用",
+    "participatingPlanes": [
+      "用户面（条件适用）"
+    ],
+    "responsibility": "三层交换时承担SVI、摄像机网关和路由；纯二层交换时本层不纳入",
+    "mainSoftwareOrConfig": "业务SVI、网关、静态/动态路由和ACL；纯管理IP不纳入",
+    "mainHardwareOrCarrier": "三层转发芯片或交换芯片",
+    "fieldCheckItems": "确认设备型号、SVI、路由表和摄像机网关位置"
+  },
+  {
+    "id": "路由器:网络层",
+    "device": "路由器",
+    "layer": "网络层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面+控制面生效",
+    "participatingPlanes": [
+      "用户面",
+      "控制面"
+    ],
+    "responsibility": "根据路由表跨网段转发摄像机到平台的IP数据包",
+    "mainSoftwareOrConfig": "接口IP、路由、ACL、策略路由、NAT和防火墙策略",
+    "mainHardwareOrCarrier": "路由表、转发芯片和控制平面",
+    "fieldCheckItems": "核对路由表、下一跳、ACL/NAT命中和丢包统计"
+  },
+  {
+    "id": "平台:网络层",
+    "device": "平台",
+    "layer": "网络层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在，配置待确认",
+    "activeInCurrentLink": "用户面+业务管理面生效",
+    "participatingPlanes": [
+      "用户面",
+      "业务管理面"
+    ],
+    "responsibility": "提供平台IP寻址、回程路由和主机防火墙处理",
+    "mainSoftwareOrConfig": "服务器IP、默认路由、静态路由和防火墙",
+    "mainHardwareOrCarrier": "服务器IP协议栈",
+    "fieldCheckItems": "确认部署IP、默认网关、回程路由和防火墙规则"
+  },
+  {
+    "id": "摄像机:数据链路层",
+    "device": "摄像机",
+    "layer": "数据链路层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面+业务管理面生效",
+    "participatingPlanes": [
+      "用户面",
+      "业务管理面"
+    ],
+    "responsibility": "完成以太网帧收发、MAC寻址、VLAN接入和链路协商",
+    "mainSoftwareOrConfig": "MAC、VLAN、速率、双工、网口驱动和收发队列",
+    "mainHardwareOrCarrier": "MAC控制器、网卡队列",
+    "fieldCheckItems": "核对MAC、VLAN、协商状态、错误帧和网卡统计"
+  },
+  {
+    "id": "光猫:数据链路层",
+    "device": "光猫",
+    "layer": "数据链路层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面+控制面生效",
+    "participatingPlanes": [
+      "用户面",
+      "控制面"
+    ],
+    "responsibility": "完成PON注册、GEM/以太网承载、VLAN和二层桥接",
+    "mainSoftwareOrConfig": "PON认证、VLAN、业务通道、网口速率和双工",
+    "mainHardwareOrCarrier": "PON MAC、以太网MAC和转发资源",
+    "fieldCheckItems": "核对注册状态、VLAN/GEM映射、端口状态和二层统计"
+  },
+  {
+    "id": "OLT:数据链路层",
+    "device": "OLT",
+    "layer": "数据链路层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面+控制面生效",
+    "participatingPlanes": [
+      "用户面",
+      "控制面"
+    ],
+    "responsibility": "完成PON接入、光猫发现认证、VLAN、Trunk和链路聚合",
+    "mainSoftwareOrConfig": "PON口、业务模板、VLAN、Trunk和聚合配置",
+    "mainHardwareOrCarrier": "PON MAC、交换芯片和业务板卡",
+    "fieldCheckItems": "核对PON口、ONU状态、VLAN映射、上联Trunk和聚合成员"
+  },
+  {
+    "id": "交换机:数据链路层",
+    "device": "交换机",
+    "layer": "数据链路层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面生效",
+    "participatingPlanes": [
+      "用户面",
+      "控制面"
+    ],
+    "responsibility": "完成MAC学习、VLAN、STP、链路聚合和二层转发",
+    "mainSoftwareOrConfig": "VLAN、Access/Trunk、MAC、STP、LACP、速率和双工",
+    "mainHardwareOrCarrier": "交换芯片、MAC表和端口队列",
+    "fieldCheckItems": "核对VLAN、MAC表、STP状态、聚合和端口统计"
+  },
+  {
+    "id": "路由器:数据链路层",
+    "device": "路由器",
+    "layer": "数据链路层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面生效",
+    "participatingPlanes": [
+      "用户面"
+    ],
+    "responsibility": "在每个接口上完成帧封装、MAC/ARP和VLAN承载",
+    "mainSoftwareOrConfig": "接口VLAN、ARP、链路聚合和二层封装",
+    "mainHardwareOrCarrier": "接口MAC、端口队列和接口板",
+    "fieldCheckItems": "核对ARP、VLAN、接口封装、聚合和错误帧"
+  },
+  {
+    "id": "平台:数据链路层",
+    "device": "平台",
+    "layer": "数据链路层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在，配置待确认",
+    "activeInCurrentLink": "用户面+业务管理面生效",
+    "participatingPlanes": [
+      "用户面",
+      "业务管理面"
+    ],
+    "responsibility": "通过服务器网卡完成MAC帧收发、VLAN和链路聚合",
+    "mainSoftwareOrConfig": "MAC、VLAN、Bond、虚拟网桥和网卡驱动",
+    "mainHardwareOrCarrier": "服务器网卡、MAC和收发队列",
+    "fieldCheckItems": "确认接入交换机端口、VLAN、Bond/网桥和网卡统计"
+  },
+  {
+    "id": "摄像机:物理层",
+    "device": "摄像机",
+    "layer": "物理层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面+业务管理面生效",
+    "participatingPlanes": [
+      "用户面",
+      "业务管理面"
+    ],
+    "responsibility": "把数据转换为电信号并通过网口和线缆传输",
+    "mainSoftwareOrConfig": "PHY模式、PoE受电和物理接口状态",
+    "mainHardwareOrCarrier": "PHY、RJ45、PoE受电模块、网口电路",
+    "fieldCheckItems": "核对Link、供电、电气状态、接口损坏和线缆连接"
+  },
+  {
+    "id": "光猫:物理层",
+    "device": "光猫",
+    "layer": "物理层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面生效",
+    "participatingPlanes": [
+      "用户面"
+    ],
+    "responsibility": "完成PON光信号和摄像机侧以太网电信号收发",
+    "mainSoftwareOrConfig": "光口和电口物理参数",
+    "mainHardwareOrCarrier": "PON光接口、以太网口、光电收发器",
+    "fieldCheckItems": "核对收发光功率、LOS、误码、Link和接口状态"
+  },
+  {
+    "id": "OLT:物理层",
+    "device": "OLT",
+    "layer": "物理层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面生效",
+    "participatingPlanes": [
+      "用户面"
+    ],
+    "responsibility": "完成PON下联和上联端口的光电信号收发",
+    "mainSoftwareOrConfig": "PON端口和上联接口物理参数",
+    "mainHardwareOrCarrier": "PON端口、上联端口、光模块和板卡",
+    "fieldCheckItems": "核对光功率、LOS、端口Link、误码和模块识别状态"
+  },
+  {
+    "id": "交换机:物理层",
+    "device": "交换机",
+    "layer": "物理层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面生效",
+    "participatingPlanes": [
+      "用户面"
+    ],
+    "responsibility": "完成电口或光口的信号收发并向端设备供电",
+    "mainSoftwareOrConfig": "端口速率、双工、光口参数和PoE配置",
+    "mainHardwareOrCarrier": "端口PHY、光模块、电口和PoE供电端口",
+    "fieldCheckItems": "核对Link、光功率、误码、PoE功率和接口状态"
+  },
+  {
+    "id": "路由器:物理层",
+    "device": "路由器",
+    "layer": "物理层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面生效",
+    "participatingPlanes": [
+      "用户面"
+    ],
+    "responsibility": "完成路由器接口的电信号或光信号收发",
+    "mainSoftwareOrConfig": "接口速率、双工和光模块参数",
+    "mainHardwareOrCarrier": "接口板、PHY、电口和光模块",
+    "fieldCheckItems": "核对Link、光功率、误码、接口板和模块状态"
+  },
+  {
+    "id": "平台:物理层",
+    "device": "平台",
+    "layer": "物理层",
+    "structureRetained": true,
+    "implementationStatus": "已确认存在",
+    "activeInCurrentLink": "用户面+业务管理面生效",
+    "participatingPlanes": [
+      "用户面",
+      "业务管理面"
+    ],
+    "responsibility": "完成服务器网卡端口的电信号或光信号收发",
+    "mainSoftwareOrConfig": "网卡速率、双工和物理接口参数",
+    "mainHardwareOrCarrier": "服务器网卡、PHY、电口或光口",
+    "fieldCheckItems": "核对Link、光功率、协商状态、误码和接口连接"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceFile": "摄像机可用性问题空间_现网核验修订_对象优先_v27.xlsx",
+  "sourceVersion": "v27：现网核验修订、对象优先主表版",
+  "recordCount": 139,
+  "validation": {
+    "uniqueIds": true,
+    "requiredFieldsComplete": true,
+    "classificationValid": true,
+    "countsValid": true
+  }
+}
